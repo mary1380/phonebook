@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+[فارسی](README.fa.md)
+
+# Phonebook (Contact Management System)
+
+A web app for managing personal contacts, built with a three-layer architecture as a Software Engineering Lab course project. The user interface is in Persian (right-to-left).
+
+## Features
+
+- Add, edit and delete contacts (deletion requires confirmation)
+- Search by first name, last name or phone number
+- Contact list and contact details
+- Input validation and duplicate phone number prevention
+- Invalid fields are highlighted with a red outline
+- Clear form button
+- Right-to-left layout with a hamburger menu on mobile
+
+## Tech Stack
+
+| Area         | Tool                      |
+| ------------ | ------------------------- |
+| Language     | JavaScript                |
+| Framework    | Next.js (App Router)      |
+| Styling      | Tailwind CSS              |
+| Database     | SQLite (`better-sqlite3`) |
+| Unit testing | Vitest                    |
+
+## Requirements
+
+- Node.js 22.12 or later
+- npm
 
 ## Getting Started
 
-First, run the development server:
+In the project folder:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open <http://localhost:3000>. The `phonebook.db` database file is created automatically on first run.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+For a production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Tests
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm test
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+12 unit tests cover the `ContactService` business logic using a fake repository, so they do not depend on a real database.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+src/
+├── app/                  Pages (add, contacts, edit, delete, search)
+├── presentation/         Presentation layer
+│   ├── components/       Form, card, menu, modal and search
+│   ├── actions.js        Server Actions
+│   └── container.js      Wires the service to the repository
+├── business/             Business logic layer
+│   ├── interfaces/       IContactService and IContactRepository
+│   ├── models/           Contact
+│   ├── services/         ContactService
+│   └── validation/       Input validation
+└── data/                 Data access layer
+    ├── db/               SQLite connection and table creation
+    └── repositories/     SqliteContactRepository
+tests/                    Unit tests and fake repository
+public/icons/             Icons
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Architecture
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Presentation** accesses data only through `ContactService`.
+- **Business Logic** enforces the rules and receives the repository through its constructor (Dependency Injection).
+- **Data Access** is the only layer that deals with SQL, using parameterized queries.
+
+JavaScript has no `interface` construct, so interfaces are implemented as base classes.
+
+## Validation Rules
+
+- First name and phone number are required.
+- A phone number has 3 to 15 digits and may start with `+`. Persian digits are accepted.
+- Email is optional but must be valid if provided.
+- Each contact's primary phone number is unique.
