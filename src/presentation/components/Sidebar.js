@@ -18,8 +18,8 @@ export default function Sidebar() {
   const closeMenu = () => setOpen(false);
 
   return (
-    <aside className="md:w-48 md:shrink-0">
-      <div className="mb-3 flex items-center justify-between md:justify-center">
+    <aside className="sticky top-0 z-30 -mx-4 -mt-4 bg-sky-50 px-4 pt-4 pb-2 md:static md:m-0 md:w-48 md:shrink-0 md:bg-transparent md:p-0">
+      <div className="flex items-center justify-between md:mb-3 md:justify-center">
         <Link
           href="/"
           onClick={closeMenu}
@@ -41,7 +41,7 @@ export default function Sidebar() {
         </button>
       </div>
       <nav
-        className={`${open ? "block" : "hidden"} divide-y divide-gray-200 overflow-hidden rounded-xl bg-white shadow shadow-neutral-300 md:block`}
+        className={`absolute inset-x-4 top-full z-40 divide-y divide-gray-200 overflow-hidden rounded-xl bg-white shadow-lg transition-all duration-300 ease-in-out ${open ? "max-h-96 opacity-100 translate-y-0" : "max-h-0 opacity-0 -translate-y-2"} md:static md:max-h-none md:translate-y-0 md:opacity-100 md:shadow md:shadow-neutral-300`}
       >
         {menu.map(([href, label]) => (
           <Link
