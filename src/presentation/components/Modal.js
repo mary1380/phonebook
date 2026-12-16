@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Modal({ title, closeHref, children }) {
   return (
-    <main className="fixed inset-0 overflow-y-auto bg-gray-500/75">
+    <main className="fixed inset-0 z-50 overflow-y-auto bg-gray-500/75">
       <div className="flex min-h-full items-center justify-center p-4">
         <div className="w-full max-w-xl rounded-md bg-white p-4">
           <div className="flex items-center justify-between px-6 pt-2">
