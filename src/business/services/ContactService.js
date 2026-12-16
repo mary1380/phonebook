@@ -42,7 +42,7 @@ export class ContactService extends IContactService {
 
     const matches = this.repository.search(text);
     const byId = this.repository.getById(Number(text));
-    if (byId && !matcheses.some((c) => c.contactId === byId.contactId))
+    if (byId && !matches.some((c) => c.contactId === byId.contactId))
       matches.unshift(byId);
     return matches;
   }
@@ -79,10 +79,7 @@ export class ContactService extends IContactService {
     const contact = this.prepare({ ...data, contactId: id });
     const errors = validateContact(contact);
     const owner = this.repository.getByPhone(contact.phoneNumber);
-    if (
-      !errors.phoneNumber &&
-      this.repository.getByPhone(contact.phoneNumber)
-    ) {
+    if (!errors.phoneNumber && owner && owner.contactId !== id) {
       errors.phoneNumber = "مخاطبی با این شماره تلفن قبلاً ثبت شده است.";
     }
     if (Object.keys(errors).length > 0) return this.invalid(errors);
