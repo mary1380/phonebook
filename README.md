@@ -22,7 +22,8 @@ A web app for managing personal contacts, built with a three-layer architecture 
 | Framework    | Next.js (App Router)      |
 | Styling      | Tailwind CSS              |
 | Database     | SQLite (`better-sqlite3`) |
-| Unit testing | Vitest                    |
+| ORM          | Drizzle ORM               |
+| Testing      | Vitest                    |
 
 ## Requirements
 
@@ -53,7 +54,10 @@ npm start
 npm test
 ```
 
-12 unit tests cover the `ContactService` business logic using a fake repository, so they do not depend on a real database.
+There are 19 tests in total:
+
+- 12 unit tests cover the `ContactService` business logic using a fake repository, so they do not depend on a real database.
+- 7 integration tests cover `OrmContactRepository` against a temporary in-memory SQLite database.
 
 ## Project Structure
 
@@ -70,9 +74,9 @@ src/
 │   ├── services/         ContactService
 │   └── validation/       Input validation
 └── data/                 Data access layer
-    ├── db/               SQLite connection and table creation
-    └── repositories/     SqliteContactRepository
-tests/                    Unit tests and fake repository
+    ├── db/               SQLite connection, table creation and schema (Drizzle)
+    └── repositories/     OrmContactRepository
+tests/                    Unit tests, integration tests and fake repository
 public/icons/             Icons
 ```
 
@@ -80,7 +84,7 @@ public/icons/             Icons
 
 - **Presentation** accesses data only through `ContactService`.
 - **Business Logic** enforces the rules and receives the repository through its constructor (Dependency Injection).
-- **Data Access** is the only layer that deals with SQL, using parameterized queries.
+- **Data Access** is the only layer that talks to the database. It uses Drizzle ORM (with parameterized queries) to access SQLite.
 
 JavaScript has no `interface` construct, so interfaces are implemented as base classes.
 

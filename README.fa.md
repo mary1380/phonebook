@@ -20,7 +20,8 @@
 | فریم‌ورک    | Next.js (App Router)         |
 | استایل      | Tailwind CSS                 |
 | پایگاه داده | SQLite (با `better-sqlite3`) |
-| تست واحد    | Vitest                       |
+| ORM         | Drizzle ORM                  |
+| تست         | Vitest                       |
 
 ## پیش‌نیاز
 
@@ -51,7 +52,10 @@ npm start
 npm test
 ```
 
-۱۲ تست واحد، منطق `ContactService` را با یک Repository ساختگی بررسی می‌کنند و به دیتابیس واقعی وابسته نیستند.
+مجموعاً ۱۹ تست وجود دارد:
+
+- ۱۲ تست واحد، منطق `ContactService` را با یک Repository ساختگی بررسی می‌کنند و به دیتابیس واقعی وابسته نیستند.
+- ۷ تست یکپارچگی، `OrmContactRepository` را روی یک دیتابیس SQLite موقت در حافظه بررسی می‌کنند.
 
 ## ساختار پروژه
 
@@ -68,9 +72,9 @@ src/
 │   ├── services/         ContactService
 │   └── validation/       اعتبارسنجی
 └── data/                 لایه دسترسی به داده
-    ├── db/               اتصال و ساخت جدول SQLite
-    └── repositories/     SqliteContactRepository
-tests/                    تست‌های واحد و Repository ساختگی
+    ├── db/               اتصال SQLite، ساخت جدول و تعریف Schema (Drizzle)
+    └── repositories/     OrmContactRepository
+tests/                    تست‌های واحد، تست‌های یکپارچگی و Repository ساختگی
 public/icons/             آیکون‌ها
 ```
 
@@ -78,7 +82,7 @@ public/icons/             آیکون‌ها
 
 - **Presentation** فقط با `ContactService` کار می‌کند.
 - **Business Logic** قواعد را اجرا می‌کند و Repository را از طریق سازنده دریافت می‌کند (Dependency Injection).
-- **Data Access** تنها لایه‌ای است که با SQL سروکار دارد و از کوئری پارامتری استفاده می‌کند.
+- **Data Access** تنها لایه‌ای است که با پایگاه داده سروکار دارد و از طریق Drizzle ORM (با کوئری‌های پارامتری) به SQLite دسترسی پیدا می‌کند.
 
 چون JavaScript ساختار `interface` ندارد، اینترفیس‌ها به صورت کلاس پایه پیاده شده‌اند.
 
