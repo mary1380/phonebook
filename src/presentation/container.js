@@ -1,7 +1,5 @@
 import { db } from "@/data/db/database";
-import { SqliteContactRepository } from "@/data/repositories/SqliteContactRepository";
+import { OrmContactRepository } from "@/data/repositories/OrmContactRepository";
 import { ContactService } from "@/business/services/ContactService";
 
-export const contactService = new ContactService(
-  new SqliteContactRepository(db),
-);
+export const contactService = new ContactService(new OrmContactRepository(db));

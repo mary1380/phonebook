@@ -1,8 +1,10 @@
 import Database from "better-sqlite3";
+import { drizzle } from "drizzle-orm/better-sqlite3";
+import * as schema from "./schema";
 
-export const db = new Database("phonebook.db");
+export const sqlite = new Database("phonebook.db");
 
-db.exec(`
+sqlite.exec(`
     CREATE TABLE IF NOT EXISTS contacts (
         contactId           INTEGER PRIMARY KEY AUTOINCREMENT,
         firstName           TEXT NOT NULL,   
@@ -14,3 +16,5 @@ db.exec(`
         description         TEXT
     )
 `);
+
+export const db = drizzle(sqlite, { schema });
